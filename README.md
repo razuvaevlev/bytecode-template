@@ -34,7 +34,7 @@
 
 Метрика ABC определяется тремя компонентами:
 
-- **A (Assignments)** — количество инструкций изменения локальных переменных: `ISTORE`, `LSTORE`, `FSTORE`, `DSTORE`, `ASTORE`, `IINC`.
+- **A (Assignments)** — количество инструкций записи в локальные переменные: `ISTORE`, `LSTORE`, `FSTORE`, `DSTORE`, `ASTORE`.
 - **B (Branches)** — количество инструкций вызова: `INVOKEVIRTUAL`, `INVOKESTATIC`, `INVOKESPECIAL`, `INVOKEINTERFACE`, `INVOKEDYNAMIC`.
 - **C (Conditions)** — количество инструкций условного перехода (`IF*`, `IFNULL`, `IFNONNULL`), а также `TABLESWITCH` и `LOOKUPSWITCH`.
 
@@ -78,6 +78,22 @@
 2. Краткий гайд по сборке и запуску, возможностях программы.
 3. JSON-отчеты по примерам из директории `src/main/resources`.
 4. Тесты для проверки корректности вычисления метрик.
+
+## Сборка и запуск
+
+Требуется JDK 21. Из корня репозитория:
+
+```sh
+./gradlew installDist
+build/install/bytecode-template/bin/bytecode-template src/main/resources/sample.jar reports/sample.json
+./gradlew test
+```
+
+```
+Usage: bytecode-template <input.jar> <output.json>
+```
+
+Отчёты для примеров: [sample](reports/sample.json), [guava](reports/guava.json), [fescar](reports/fescar.json).
 
 ## Дополнительные задания (необязательные)
 
